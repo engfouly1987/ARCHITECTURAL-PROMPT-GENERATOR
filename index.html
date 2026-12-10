@@ -6,7 +6,8 @@
 <title>مولّد شيت البرومبت المعماري | AF4AI</title>
 <meta name="description" content="Architectural Prompt Generator — 81 نوع مبنى، شيت تصميم معماري جاهز لـ Midjourney V8 وNano Banana Pro، من AF4AI">
 <meta name="theme-color" content="#0e0c0a">
-<link rel="icon" href="https://af4ai.com/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('af4ai-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2316263d'/%3E%3Csvg x='11' y='11' width='42' height='42' viewBox='-6 -6 256 202'%3E%3Cpath fill='%23a8834e' d='M14 190 103 12H236L222 40H140.3L158 190H132L115.2 47.6 44 190ZM81 104H224L212 128H69Z'/%3E%3Ccircle fill='%23e9edf3' cx='103' cy='12' r='12'/%3E%3C/svg%3E%3C/svg%3E" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -270,9 +271,7 @@ footer a{color:var(--accent-strong);text-decoration:none}
 <script>
 /* ───────── Theme ───────── */
 (function(){
-  const root=document.documentElement;
-  let saved=null;try{saved=localStorage.getItem('af4ai-theme')}catch(e){}
-  if(saved==='light'||saved==='dark')root.setAttribute('data-theme',saved);
+  const root=document.documentElement;   /* saved theme is applied early by the inline script in <head> */
   document.getElementById('theme-btn').addEventListener('click',()=>{
     const cur=root.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
     const next=cur==='dark'?'light':'dark';
@@ -747,13 +746,15 @@ const DB={
 };
 
 
+/* build the sketch off-DOM, then swap it in with one DOM write */
+function drawInto(svg,draw){const f=document.createDocumentFragment();draw(f);svg.replaceChildren(f)}
 function getPlan(key){return plans[key]||plans.default}
 function getElev(key){return elevs[key]||elevs.default}
 const META={"narrow_villa":{"d":300,"lo":60,"hi":2000,"fx":320,"st":true,"sv":true},"eco_house":{"d":150,"lo":80,"hi":300,"fx":null,"st":true,"sv":false},"duplex":{"d":350,"lo":200,"hi":800,"fx":null,"st":true,"sv":false},"rural":{"d":300,"lo":60,"hi":2000,"fx":null,"st":true,"sv":false},"coastal":{"d":300,"lo":60,"hi":2000,"fx":null,"st":true,"sv":false},"cabin":{"d":120,"lo":40,"hi":400,"fx":null,"st":true,"sv":false},"tiny":{"d":300,"lo":60,"hi":2000,"fx":25,"st":true,"sv":false},"apt":{"d":1500,"lo":600,"hi":20000,"fx":null,"st":true,"sv":false},"villa_courtyard":{"d":300,"lo":60,"hi":2000,"fx":null,"st":false,"sv":true},"desert_house":{"d":300,"lo":60,"hi":2000,"fx":null,"st":true,"sv":false},"mountain_house":{"d":300,"lo":60,"hi":2000,"fx":null,"st":true,"sv":false},"sea_house":{"d":300,"lo":60,"hi":2000,"fx":null,"st":true,"sv":false},"garden_house":{"d":300,"lo":60,"hi":2000,"fx":null,"st":true,"sv":false},"expandable":{"d":120,"lo":60,"hi":400,"fx":null,"st":true,"sv":false},"workers":{"d":1000,"lo":300,"hi":10000,"fx":null,"st":true,"sv":false},"privacy":{"d":1500,"lo":400,"hi":20000,"fx":null,"st":false,"sv":false},"studio_apt":{"d":300,"lo":60,"hi":2000,"fx":35,"st":false,"sv":false},"penthouse":{"d":400,"lo":150,"hi":1500,"fx":null,"st":true,"sv":false},"school":{"d":4000,"lo":1000,"hi":30000,"fx":null,"st":true,"sv":true},"hospital":{"d":1200,"lo":300,"hi":5000,"fx":null,"st":true,"sv":true},"mosque":{"d":600,"lo":100,"hi":10000,"fx":null,"st":true,"sv":true},"library":{"d":2000,"lo":300,"hi":15000,"fx":null,"st":true,"sv":true},"youth":{"d":1500,"lo":200,"hi":30000,"fx":null,"st":true,"sv":false},"conference":{"d":1500,"lo":200,"hi":30000,"fx":null,"st":true,"sv":false},"firestation":{"d":1500,"lo":200,"hi":30000,"fx":null,"st":true,"sv":false},"police":{"d":1500,"lo":200,"hi":30000,"fx":null,"st":true,"sv":false},"bus":{"d":1500,"lo":200,"hi":30000,"fx":null,"st":true,"sv":false},"uni_lib":{"d":1500,"lo":200,"hi":30000,"fx":null,"st":true,"sv":false},"museum":{"d":1500,"lo":200,"hi":30000,"fx":null,"st":true,"sv":false},"gallery":{"d":1500,"lo":200,"hi":30000,"fx":null,"st":true,"sv":false},"office":{"d":2000,"lo":300,"hi":10000,"fx":null,"st":true,"sv":false},"mixed":{"d":6000,"lo":1500,"hi":40000,"fx":null,"st":true,"sv":false},"flex_office":{"d":1000,"lo":100,"hi":50000,"fx":null,"st":true,"sv":false},"cowork":{"d":1000,"lo":100,"hi":50000,"fx":null,"st":true,"sv":true},"mall":{"d":15000,"lo":5000,"hi":100000,"fx":null,"st":true,"sv":true},"restaurant":{"d":400,"lo":100,"hi":3000,"fx":null,"st":true,"sv":true},"fuel":{"d":600,"lo":200,"hi":3000,"fx":null,"st":true,"sv":false},"sports":{"d":1000,"lo":100,"hi":50000,"fx":null,"st":true,"sv":false},"sports_hall":{"d":1000,"lo":100,"hi":50000,"fx":null,"st":true,"sv":false},"wedding":{"d":1000,"lo":100,"hi":50000,"fx":null,"st":true,"sv":false},"vocational":{"d":1000,"lo":100,"hi":50000,"fx":null,"st":true,"sv":false},"arch_studio":{"d":1000,"lo":100,"hi":50000,"fx":null,"st":true,"sv":false},"art_studio":{"d":1000,"lo":100,"hi":50000,"fx":null,"st":true,"sv":false},"pavilion_temp":{"d":300,"lo":30,"hi":3000,"fx":null,"st":true,"sv":false},"pavilion":{"d":300,"lo":30,"hi":3000,"fx":null,"st":false,"sv":false},"arabic_facade":{"d":600,"lo":100,"hi":20000,"fx":null,"st":true,"sv":false},"neoclassic":{"d":600,"lo":100,"hi":20000,"fx":null,"st":false,"sv":false},"privacy_facade":{"d":600,"lo":100,"hi":20000,"fx":null,"st":false,"sv":false},"bioclimatic":{"d":600,"lo":100,"hi":20000,"fx":null,"st":false,"sv":false},"parametric":{"d":600,"lo":100,"hi":20000,"fx":null,"st":false,"sv":false},"interactive_facade":{"d":600,"lo":100,"hi":20000,"fx":null,"st":false,"sv":false},"concrete_glass":{"d":600,"lo":100,"hi":20000,"fx":null,"st":false,"sv":false},"brick_facade":{"d":600,"lo":100,"hi":20000,"fx":null,"st":false,"sv":false},"luxury_entry":{"d":600,"lo":100,"hi":20000,"fx":null,"st":true,"sv":false},"lobby_redesign":{"d":600,"lo":100,"hi":20000,"fx":null,"st":false,"sv":false},"living_int":{"d":40,"lo":8,"hi":200,"fx":35,"st":false,"sv":false},"exec_office":{"d":40,"lo":8,"hi":200,"fx":48,"st":false,"sv":false},"small_kitchen":{"d":40,"lo":8,"hi":200,"fx":12,"st":false,"sv":false},"master_bed":{"d":40,"lo":8,"hi":200,"fx":20,"st":false,"sv":false},"landscape":{"d":600,"lo":100,"hi":10000,"fx":null,"st":false,"sv":false},"luxury_entrance":{"d":150,"lo":40,"hi":600,"fx":null,"st":false,"sv":false},"roof_garden":{"d":200,"lo":30,"hi":2000,"fx":null,"st":false,"sv":false},"compound_spaces":{"d":10000,"lo":2000,"hi":200000,"fx":null,"st":false,"sv":false},"plaza":{"d":3000,"lo":500,"hi":50000,"fx":null,"st":false,"sv":false},"shaded_walkway":{"d":1000,"lo":100,"hi":20000,"fx":null,"st":false,"sv":false},"sustainable":{"d":1000,"lo":50,"hi":50000,"fx":null,"st":false,"sv":false},"grad_board":{"d":1000,"lo":50,"hi":50000,"fx":null,"st":true,"sv":false},"competition":{"d":1000,"lo":50,"hi":50000,"fx":null,"st":true,"sv":false},"brand":{"d":1000,"lo":50,"hi":50000,"fx":null,"st":true,"sv":false},"nature_concept":{"d":1000,"lo":50,"hi":50000,"fx":null,"st":true,"sv":false},"office15":{"d":200,"lo":60,"hi":800,"fx":null,"st":true,"sv":false},"showroom":{"d":800,"lo":200,"hi":5000,"fx":null,"st":true,"sv":false},"hotel":{"d":2500,"lo":800,"hi":15000,"fx":null,"st":true,"sv":false},"clinic":{"d":300,"lo":80,"hi":1500,"fx":null,"st":true,"sv":false},"pharmacy":{"d":120,"lo":40,"hi":400,"fx":null,"st":true,"sv":false},"cafe":{"d":150,"lo":40,"hi":600,"fx":null,"st":true,"sv":false},"kinder":{"d":800,"lo":200,"hi":3000,"fx":null,"st":true,"sv":false},"sport_center":{"d":1000,"lo":50,"hi":50000,"fx":null,"st":true,"sv":false},"cultural":{"d":1000,"lo":50,"hi":50000,"fx":null,"st":true,"sv":false},"parking":{"d":8000,"lo":2000,"hi":60000,"fx":null,"st":true,"sv":false},"market":{"d":3000,"lo":500,"hi":20000,"fx":null,"st":true,"sv":false}};
 
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let mode='mj',lastType=null;
+let mode='mj',lastType=null,lastChecks=null;
 
 function groupOf(sel){return sel.selectedOptions[0].parentElement.label}
 
@@ -792,14 +793,14 @@ function render(){
     $('area').value=m.fx||m.d;
     const sp=$('sketch-card');
     sp.classList.toggle('hidden',!m.sv);
-    if(m.sv){$('plan-svg').innerHTML='';$('elev-svg').innerHTML='';getPlan(key)($('plan-svg'));getElev(key)($('elev-svg'))}
+    if(m.sv){drawInto($('plan-svg'),getPlan(key));drawInto($('elev-svg'),getElev(key))}
     $('sh-title').textContent=DB[key].t;
+    $('area').disabled=!!m.fx;
+    $('style').disabled=!m.st;
+    $('style-note').textContent=m.st?'':'لهذا النوع طابع محدد داخل البرومبت؛ الأسلوب لا يُطبّق عليه.';
+    $('area-note').textContent=m.fx?`مساحة ثابتة لهذا النوع: ${m.fx} م²`:`المعتاد لهذا النوع: ${m.lo.toLocaleString('en')}–${m.hi.toLocaleString('en')} م²`;
+    $('type-info').innerHTML=[`<span class="pill acc">${esc(groupOf(sel))}</span>`,`<span class="pill" dir="ltr">${esc(DB[key].t)}</span>`].join('');
   }
-  $('area').disabled=!!m.fx;
-  $('style').disabled=!m.st;
-  $('style-note').textContent=m.st?'':'لهذا النوع طابع محدد داخل البرومبت؛ الأسلوب لا يُطبّق عليه.';
-  $('area-note').textContent=m.fx?`مساحة ثابتة لهذا النوع: ${m.fx} م²`:`المعتاد لهذا النوع: ${m.lo.toLocaleString('en')}–${m.hi.toLocaleString('en')} م²`;
-  $('type-info').innerHTML=[`<span class="pill acc">${esc(groupOf(sel))}</span>`,`<span class="pill" dir="ltr">${esc(DB[key].t)}</span>`].join('');
 
   const area=parseFloat($('area').value);
   const checks=[];
@@ -810,7 +811,8 @@ function render(){
   }
   const blocked=checks.some(c=>c[0]==='bad');
   if(!checks.length)checks.push(['ok',`${sel.selectedOptions[0].textContent.replace(/^\d+\.\s*/,'')} — البيانات متسقة.`]);
-  $('checks').innerHTML=checks.map(([k,t])=>`<div class="chk ${k}">${esc(t)}</div>`).join('');
+  const checksHTML=checks.map(([k,t])=>`<div class="chk ${k}">${esc(t)}</div>`).join('');
+  if(checksHTML!==lastChecks){lastChecks=checksHTML;$('checks').innerHTML=checksHTML}
 
   const st=$('style').value,detail=$('detail').value,ratio=$('ratio').value;
   const a=Number.isFinite(area)?Math.round(area):0;
@@ -838,8 +840,7 @@ document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',(
   document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
   render();
 }));
-$('form').addEventListener('input',render);
-$('form').addEventListener('change',render);
+$('form').addEventListener('input',render);   /* selects, number input fire 'input'; a 'change' listener would render twice */
 $('copy-btn').addEventListener('click',e=>copyOut(e.currentTarget));
 $('copy-btn-m').addEventListener('click',e=>copyOut(e.currentTarget));
 render();
